@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Name | Portfolio</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #0f172a;
+  color: #e2e8f0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* CENTER */
+.screen {
+  text-align: center;
+}
+
+/* BUTTON */
+.btn {
+  margin-top: 20px;
+  padding: 12px 25px;
+  background: #38bdf8;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  color: #0f172a;
+}
+
+/* PROFILE CARD */
+.card {
+  max-width: 600px;
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+/* SECTIONS (hidden initially) */
+.block {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 0.6s ease;
+  margin-top: 15px;
+}
+
+/* SHOW CLASS */
+.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* SKILLS */
+.skills span {
+  display: inline-block;
+  background: #334155;
+  padding: 6px 12px;
+  margin: 5px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LANDING -->
+<div id="landing" class="screen">
+  <h1>Karishma</h1>
+  <p>Aspiring Software Developer | Java | Python | SQL</p>
+
+  <button class="btn" onclick="showProfile()">
+    View Profile
+  </button>
+</div>
+
+<!-- PROFILE -->
+<div id="profile" class="screen" style="display:none;">
+  <div class="card">
+
+    <div class="block" id="about">
+      <h2>About Me</h2>
+      <p>Focused on software development and problem-solving, with a strong interest in building practical, real-world applications.</p>
+    </div>
+
+    <div class="block" id="skills">
+      <h2>Skills</h2>
+      <div class="skills">
+        <span>Java</span>
+        <span>SQL</span>
+        <span>HTML</span>
+        <span>CSS</span>
+      </div>
+    </div>
+
+    <div class="block" id="projects">
+      <h2>Projects</h2>
+      <p>✔ Event Management System(Java)</p>
+      <p>✔ Staff Leave Management System (Python,Django)</p>
+      <p>Animated Portfolio(HTML,CSS)</p>
+    </div>
+
+    <div class="block" id="contact">
+      <h2>Contact</h2>
+      <p>Email: shaikkarishma7715@gmail.com</p>
+      <p>GitHub: github.com/shaikkarishma7715</p>
+      <p>LinkedIn: linkedin.com/in/shaik-karishma-52107527a</p>
+    </div>
+
+    <button class="btn" onclick="goBack()" style="margin-top:15px;">
+      Back
+    </button>
+
+  </div>
+</div>
+
+<script>
+function showProfile() {
+  document.getElementById("landing").style.display = "none";
+  document.getElementById("profile").style.display = "block";
+
+  let sections = ["about", "skills", "projects", "contact"];
+
+  sections.forEach((id, index) => {
+    setTimeout(() => {
+      document.getElementById(id).classList.add("show");
+    }, 500 * (index + 1));
+  });
+}
+
+function goBack() {
+  document.getElementById("profile").style.display = "none";
+  document.getElementById("landing").style.display = "block";
+
+  let blocks = document.querySelectorAll(".block");
+  blocks.forEach(b => b.classList.remove("show"));
+}
+</script>
+
+</body>
+</html>
